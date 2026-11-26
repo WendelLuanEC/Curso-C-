@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using MyRecipeBook.Aplication.UseCases.User.Register;
 using MyRecipeBook.Communication.Requests;
 
 namespace MyRecipeBook.Api.Controllers;
@@ -10,13 +11,9 @@ public class UsersController : ControllerBase
     [HttpPost]
     public IActionResult Register([FromBody] RequestRegisterUserAccountJson request)
     {
-
-        var temporario = new RequestRegisterUserAccountJson
-        {
-          
-        };
-        
-        //Registro a conta de uma pessoa
-        return Created();
+            var useCase = new RegisterUserAccountUseCase();
+            useCase.Execute(request);
+            return Created();
     }
 }
+    
