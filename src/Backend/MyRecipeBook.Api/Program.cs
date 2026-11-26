@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Localization;
 using Microsoft.Extensions.Options;
 using MyRecipeBook.Api.Filters;
+using MyRecipeBook.Aplication;
+using MyRecipeBook.Infrastructure;
 using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,8 +11,9 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();
 
-MyRecipeBook.Infrastructure.DependencyInjectionExtension.AddInfrastructure(builder.Services);
-MyRecipeBook.Aplication.DependencyInjectionExtension.AddApplication(builder.Services);
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure();
+
 
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {

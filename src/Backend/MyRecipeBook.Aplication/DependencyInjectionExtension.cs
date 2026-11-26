@@ -3,9 +3,9 @@ using MyRecipeBook.Aplication.UseCases.User.Register;
 
 namespace MyRecipeBook.Aplication;
 
-public class DependencyInjectionExtension
+public static class DependencyInjectionExtension
 {
-    public static void AddApplication(IServiceCollection services)
+    public static void AddApplication(this IServiceCollection services)
     {
         services.AddScoped<IRegisterUserAccountUseCase, RegisterUserAccountUseCase>();
     }
