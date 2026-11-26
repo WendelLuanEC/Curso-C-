@@ -8,12 +8,14 @@ namespace MyRecipeBook.Api.Controllers;
 [ApiController]
 public class UsersController : ControllerBase
 {
+    
     [HttpPost]
-    public IActionResult Register([FromBody] RequestRegisterUserAccountJson request)
+    public IActionResult Register(
+        [FromBody] RequestRegisterUserAccountJson request,
+        [FromServices] IRegisterUserAccountUseCase useCase)
     {
-            var useCase = new RegisterUserAccountUseCase();
-            useCase.Execute(request);
-            return Created();
+        useCase.Execute(request);
+        return Created();
     }
 }
     

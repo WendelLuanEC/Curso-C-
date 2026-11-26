@@ -5,11 +5,12 @@ using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();
+
+MyRecipeBook.Infrastructure.DependencyInjectionExtension.AddInfrastructure(builder.Services);
+MyRecipeBook.Aplication.DependencyInjectionExtension.AddApplication(builder.Services);
 
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
