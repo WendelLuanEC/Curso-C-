@@ -4,18 +4,18 @@ using MyRecipeBook.Communication.Requests;
 
 namespace MyRecipeBook.Api.Controllers;
 
-[Route("api/[controller]")]
+[Route("[controller]")]
 [ApiController]
 public class UsersController : ControllerBase
 {
     
     [HttpPost]
-    public IActionResult Register(
+    public async Task<IActionResult> Register(
         [FromBody] RequestRegisterUserAccountJson request,
         [FromServices] IRegisterUserAccountUseCase useCase)
     {
-        useCase.Execute(request);
-        return Created();
+        await useCase.Execute(request);
+        return Ok();
     }
 }
     
