@@ -1,8 +1,9 @@
 ﻿using MyRecipeBook.Communication.Requests;
+using MyRecipeBook.Communication.Responses;
 
 namespace MyRecipeBook.Aplication.UseCases.User.Register;
 
 public interface IRegisterUserAccountUseCase
 {
-    Task Execute(RequestRegisterUserAccountJson request);
+    Task<ResponseRegisterUserJson> Execute(RequestRegisterUserAccountJson request);
 }
