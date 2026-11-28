@@ -7,12 +7,14 @@ using MyRecipeBook.Infrastructure.Security.PasswordHashing;
 namespace MyRecipeBook.Infrastructure;
 
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using MyRecipeBook.Domain.Repositories;
 
 public static class DependencyInjectionExtension
 {
     extension(IServiceCollection services)
     {
-        public void AddInfrastructure()
+        public void AddInfrastructure(IConfiguration configuration)
         {
             services.AddScoped<IPasswordHasher, Argon2PasswordHasher>();
 
@@ -20,8 +22,12 @@ public static class DependencyInjectionExtension
             
             services.AddDbContext<MyRecipeBookDbContext>(config =>
             {
-                config.UseMySQL("Server=localhost;Database=MyRecipeBook;Uid=root;Pwd=@Password123;");
+                var connetionString = configuration.GetConnectionString("DbConnection")!;
+
+                config.UseMySQL(connetionString);
             });
+
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
         }
     }
 }
