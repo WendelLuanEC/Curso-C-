@@ -2,7 +2,7 @@
 using MyRecipeBook.Infrastructure.Migration;
 
 [Migration(DatabaseVersions.TABLE_USERS, "Creating Users table")]
-internal class Version0000001 : ForwardOnlyMigration
+public class Version0000001 : ForwardOnlyMigration
 {
     public override void Up()
     {
