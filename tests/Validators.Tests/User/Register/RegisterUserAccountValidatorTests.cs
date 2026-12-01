@@ -85,7 +85,7 @@ public class RegisterUserAccountValidatorTests
         var request = RequestRegisterUserAccountJsonBuilder.Build();
         request.Email = "invalid-email";
         var validator = new RegisterUserAccountValidator();
-
+        
         var result = validator.Validate(request);
 
         result.IsValid.ShouldBeFalse();
